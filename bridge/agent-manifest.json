@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "agent_trust_desk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

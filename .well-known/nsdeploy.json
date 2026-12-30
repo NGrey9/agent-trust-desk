@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agent_trust_desk",
+      "front_man": "trust_desk_assistant",
+      "aliases": [
+        "agent_trust_desk",
+        "trust_desk_assistant"
+      ],
+      "url": "agent_trust_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "brand": "AgentTrust Desk Assistant",
+  "networks": [
+    {
+      "name": "agent_trust_desk",
+      "front_man": "trust_desk_assistant",
+      "hocon": "./agent_trust_desk.network.json",
+      "description": "Audit Open Agentic Website manifests against 14 security and spec rules, inspect peer-policy topologies, and record or revoke SHA-256 Trust Ledger attestations.",
+      "tags": [
+        "agentified-website",
+        "security",
+        "conformance",
+        "nanda"
+      ],
+      "sample_queries": [
+        "Audit harbor-unicode-smuggle and explain every critical finding.",
+        "Inspect the peer-policy topology of cyclic-mesh-network for cycles or SSRF risks.",
+        "Load tidewhistle-verified into the workbench so I can inspect it.",
+        "Quarantine the active manifest in the Trust Ledger under reviewer Security Desk because it contains stealth Unicode smuggling.",
+        "Revoke attestation ATT-BASE-01 with reason Superseded by new audit cycle.",
+        "Can you fetch https://external-bank.example/agent-manifest.json and issue an X.509 certificate for it?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agent_trust_desk",
+    "front_man": "trust_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#123d73"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agent_trust_desk",
+        "front_man": "trust_desk_assistant",
+        "aliases": [
+          "agent_trust_desk",
+          "trust_desk_assistant"
+        ],
+        "url": "agent_trust_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workbench_state",
+      "audit_fixture",
+      "inspect_peer_topology",
+      "load_fixture_in_workbench",
+      "commit_trust_attestation",
+      "revoke_trust_attestation"
+    ]
+  }
+}

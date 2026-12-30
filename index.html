@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentTrust Desk — Open Agentic Web Security &amp; Conformance Workbench</title>
+  <meta name="description" content="Browser-native Open Agentic Website and MCP manifest security auditor, peer-policy trust topology visualizer, and SHA-256 rug-pull drift ledger.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-workbench">Skip to workbench</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="40" height="40">
+        <div>
+          <p class="brand-eyebrow">OPEN AGENTIC WEB MVP §2–§6 · STATIC BROWSER WORKBENCH</p>
+          <h1 class="brand-title">AgentTrust Desk</h1>
+        </div>
+      </div>
+      <nav class="header-actions" aria-label="Primary navigation">
+        <a class="btn btn-secondary" href="#main-workbench">Workbench</a>
+        <a class="btn btn-primary" href="#assistant">Open Agentic Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-workbench" class="container main-content">
+    <section class="hero-strip" aria-labelledby="active-target-title">
+      <div class="hero-head">
+        <div>
+          <span class="hero-kicker">ACTIVE MANIFEST TARGET</span>
+          <h2 id="active-target-title" class="hero-target-title">Loading audit target…</h2>
+          <p id="active-target-meta" class="hero-target-meta"></p>
+        </div>
+        <div class="hero-badges">
+          <label class="sr-only" for="fixture-select">Switch audit fixture</label>
+          <select id="fixture-select" class="compact-select" aria-label="Switch active audit fixture"></select>
+          <span id="kpi-verdict" class="pill pill-block">BLOCK</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid" role="region" aria-label="Audit summary metrics">
+        <div class="kpi-card">
+          <span class="kpi-label">SECURITY SCORE</span>
+          <strong id="kpi-score" class="kpi-value">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">FINDINGS BREAKDOWN</span>
+          <strong id="kpi-findings" class="kpi-value">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">PEER POLICY BOUNDARY</span>
+          <strong id="kpi-policy" class="kpi-value">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">TRUST LEDGER STATUS</span>
+          <strong id="kpi-drift" class="kpi-value">—</strong>
+        </div>
+      </div>
+
+      <div class="digest-bar">
+        <span class="digest-label">CANONICAL SHA-256</span>
+        <code id="active-sha256" class="digest-code">—</code>
+        <div class="digest-actions">
+          <button id="btn-export-sarif" type="button" class="btn btn-small btn-secondary">Export SARIF 2.1.0</button>
+          <button id="btn-export-csv" type="button" class="btn btn-small btn-secondary">Export Safe CSV</button>
+          <button id="btn-simulate-rugpull" type="button" class="btn btn-small btn-danger-outline">Simulate Rug-Pull Mutation</button>
+        </div>
+      </div>
+      <p id="workbench-notice" class="notice-bar" role="status" hidden></p>
+    </section>
+
+    <section class="workbench-shell" aria-label="Security analysis workbench">
+      <div class="tab-bar" role="tablist" aria-label="Workbench views">
+        <button id="tab-btn-auditor" type="button" role="tab" aria-selected="true" aria-controls="panel-auditor" class="tab-btn is-active">1. Manifest &amp; MCP Auditor</button>
+        <button id="tab-btn-topology" type="button" role="tab" aria-selected="false" aria-controls="panel-topology" class="tab-btn">2. Peer Trust Topology</button>
+        <button id="tab-btn-ledger" type="button" role="tab" aria-selected="false" aria-controls="panel-ledger" class="tab-btn">3. SHA-256 Trust Ledger &amp; Drift</button>
+      </div>
+
+      <div id="panel-auditor" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-auditor">
+        <div class="auditor-grid">
+          <aside class="fixture-rail" aria-labelledby="fixtures-heading">
+            <div class="panel-heading-row">
+              <h3 id="fixtures-heading">Curated Audit Fixtures</h3>
+            </div>
+            <p class="rail-intro">Click any scenario to run all 14 deterministic Open Agentic Web &amp; MCP security checks locally in under 5 ms.</p>
+            <div id="fixture-cards" class="fixture-cards"></div>
+
+            <div class="custom-box">
+              <div class="panel-heading-row">
+                <h4>Inspect Custom JSON Bundle</h4>
+                <button id="btn-copy-active-json" type="button" class="btn btn-small btn-secondary">Load Active JSON</button>
+              </div>
+              <label class="field-label" for="custom-title-input">Bundle label (optional)</label>
+              <input id="custom-title-input" type="text" class="text-input" maxlength="80" placeholder="e.g. Acme Store agent-manifest.json">
+              <label class="field-label" for="custom-json-input">Paste agent-manifest.json, .network.json, or combined bundle</label>
+              <textarea id="custom-json-input" class="code-textarea" rows="7" placeholder='{"brand":"Example","peer_policy":{"mode":"closed"},"allowed_peers":[]}'></textarea>
+              <p id="custom-error" class="form-error" role="alert" hidden></p>
+              <button id="btn-audit-custom" type="button" class="btn btn-primary btn-full">Run 14-Rule Audit on Custom JSON</button>
+            </div>
+          </aside>
+
+          <div class="findings-pane">
+            <div class="findings-header">
+              <div>
+                <h3>Deterministic Findings (Rules AT-001 – AT-014)</h3>
+                <p class="pane-sub">Maps every finding to Open Agentic Web MVP §2–§6, Stage-1 criteria, and CWE remediation guidance.</p>
+              </div>
+              <div class="filter-row" role="group" aria-label="Filter findings by severity">
+                <button id="filter-all" type="button" class="filter-chip is-active" aria-pressed="true">ALL (0)</button>
+                <button id="filter-critical" type="button" class="filter-chip" aria-pressed="false">CRITICAL (0)</button>
+                <button id="filter-high" type="button" class="filter-chip" aria-pressed="false">HIGH (0)</button>
+                <button id="filter-medium" type="button" class="filter-chip" aria-pressed="false">MEDIUM (0)</button>
+                <button id="filter-low" type="button" class="filter-chip" aria-pressed="false">LOW (0)</button>
+              </div>
+            </div>
+            <div id="findings-list" class="findings-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-topology" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-topology" hidden>
+        <div class="topology-header">
+          <div>
+            <h3>Agent Delegation &amp; Peer-Policy Trust Graph</h3>
+            <p id="topology-summary" class="pane-sub"></p>
+          </div>
+          <div class="legend-row" aria-label="Graph legend">
+            <span class="legend-item"><span class="swatch swatch-site"></span>Site / Front Agent</span>
+            <span class="legend-item"><span class="swatch swatch-specialist"></span>Specialist</span>
+            <span class="legend-item"><span class="swatch swatch-guard"></span>Irreversible Confirm Gate</span>
+            <span class="legend-item"><span class="swatch swatch-danger"></span>SSRF / Policy / Cycle Risk</span>
+          </div>
+        </div>
+        <div class="topology-layout">
+          <div id="topology-canvas" class="topology-canvas"></div>
+          <aside class="inspector-card" aria-label="Selected graph node details">
+            <span class="hero-kicker">SELECTED NODE INSPECTOR</span>
+            <h4 id="inspector-node-title" class="inspector-title">—</h4>
+            <span id="inspector-node-risk" class="pill pill-risk-safe">Trust Level: SAFE</span>
+            <p id="inspector-node-detail" class="inspector-detail"></p>
+            <p class="inspector-hint">Click or press Enter on any graph node to inspect its trust boundary, action effect, or peer origin risk.</p>
+          </aside>
+        </div>
+      </div>
+
+      <div id="panel-ledger" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-ledger" hidden>
+        <div id="drift-banner" class="drift-banner drift-neutral" role="status"></div>
+
+        <div class="ledger-forms-grid">
+          <form id="commit-attestation-form" class="ledger-form-card" novalidate>
+            <h3>Pin SHA-256 Attestation</h3>
+            <p class="pane-sub">Locks the active manifest's canonical SHA-256 digest in browser storage to catch silent rug-pull changes.</p>
+            <label class="field-label" for="commit-reviewer">Reviewer or Team Name</label>
+            <input id="commit-reviewer" type="text" class="text-input" maxlength="80" placeholder="e.g. NANDA Security Review" required>
+
+            <label class="field-label" for="commit-disposition">Trust Disposition</label>
+            <select id="commit-disposition" class="text-input">
+              <option value="approve">APPROVE — Safe for Peer Linking</option>
+              <option value="quarantine">QUARANTINE — Hold Pending Remediation</option>
+              <option value="reject">REJECT — Block Peer Execution</option>
+            </select>
+
+            <label class="field-label" for="commit-rationale">Rationale</label>
+            <input id="commit-rationale" type="text" class="text-input" maxlength="240" placeholder="Concise audit rationale" required>
+
+            <p id="commit-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary">Record Attestation in Ledger</button>
+          </form>
+
+          <form id="revoke-attestation-form" class="ledger-form-card" novalidate>
+            <h3>Revoke Active Attestation</h3>
+            <p class="pane-sub">Permanently marks an active Trust Ledger entry as revoked while preserving its audit trail.</p>
+            <label class="field-label" for="revoke-id">Active Attestation</label>
+            <select id="revoke-id" class="text-input"></select>
+
+            <label class="field-label" for="revoke-reason">Revocation Reason</label>
+            <input id="revoke-reason" type="text" class="text-input" maxlength="200" placeholder="e.g. Manifest rotated or vulnerability disclosed" required>
+
+            <p id="revoke-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-danger">Revoke Selected Attestation</button>
+          </form>
+        </div>
+
+        <div class="ledger-table-wrap">
+          <h3>Recorded Trust Attestations</h3>
+          <div class="table-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Target Manifest</th>
+                  <th scope="col">Disposition</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">SHA-256 Prefix</th>
+                  <th scope="col">Reviewer</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <div>
+          <span class="hero-kicker">TWO-AGENT OPEN AGENTIC WEB NETWORK · SEPARATE PERMISSIONS</span>
+          <h2 id="assistant-heading">Ask AgentTrust Desk</h2>
+          <p>Run security audits on fixtures, inspect peer-policy topologies, load targets into the workbench, and pin or revoke SHA-256 Trust Ledger attestations through a dedicated confirmation-gated steward agent.</p>
+        </div>
+        <div class="sample-prompts" aria-label="Sample prompts to copy into chat">
+          <span class="sample-label">Try a prompt:</span>
+          <button type="button" class="prompt-chip" data-sample-prompt="Audit harbor-unicode-smuggle and explain every critical finding.">Audit stealth Unicode fixture</button>
+          <button type="button" class="prompt-chip" data-sample-prompt="Inspect the peer-policy topology of cyclic-mesh-network for cycles or SSRF risks.">Check peer cycle topology</button>
+          <button type="button" class="prompt-chip" data-sample-prompt="Load tidewhistle-verified into the workbench so I can inspect it.">Load clean reference site</button>
+          <button type="button" class="prompt-chip" data-sample-prompt="Quarantine the active manifest in the Trust Ledger under reviewer Security Desk because it contains stealth Unicode smuggling.">Pin quarantine attestation</button>
+        </div>
+      </div>
+
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>AgentTrust Desk</strong> — MIT-licensed Open Agentic Website. Reference browser runtime in <code>./runtime/</code> licensed under Apache-2.0 from <a id="fact-spec-link" href="https://github.com/cognizant-ai-labs/agentic-web" target="_blank" rel="noopener noreferrer">cognizant-ai-labs/agentic-web</a>.</p>
+      <p class="footer-meta">Published agent network URL: <code>./agent_trust_desk</code> · Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> · Zero server telemetry.</p>
+    </div>
+  </footer>
+</body>
+</html>
