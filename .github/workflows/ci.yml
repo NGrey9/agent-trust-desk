@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-node24:
+    name: Node 24 Security, Conformance & WCAG AAA Suite (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository (SHA-pinned)
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 24 (SHA-pinned)
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+
+      - name: Verify required discovery & static files exist
+        shell: bash
+        run: |
+          test -f .nojekyll
+          test -f index.html
+          test -f agent-manifest.json
+          test -f agent_trust_desk.network.json
+          test -f links.json
+          test -f .well-known/nsdeploy.json
+          test -f .well-known/nsdeploy-agent.json
+          test -f bridge/action-bridge.html
+
+      - name: Run full 17-test AgentTrust Desk suite
+        run: node --test tests/agent_trust_desk.test.mjs

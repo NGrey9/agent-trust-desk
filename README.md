@@ -1,6 +1,12 @@
 # AgentTrust Desk
 
+[![CI](https://github.com/NGrey9/agent-trust-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/NGrey9/agent-trust-desk/actions/workflows/ci.yml)
+
 **Open Agentic Web Security & Conformance Workbench** — a static, browser-native Open Agentic Website that audits `agent-manifest.json`, `.network.json`, and MCP tool definitions against 14 deterministic security & specification rules, visualizes peer-policy trust topologies in pure SVG, and detects silent manifest rug-pulls using a canonical SHA-256 Trust Ledger.
+
+- **Live Workbench (GitHub Pages):** [https://ngrey9.github.io/agent-trust-desk/](https://ngrey9.github.io/agent-trust-desk/)
+- **Demo Video (YouTube):** [https://youtu.be/rk-D2rzL72E](https://youtu.be/rk-D2rzL72E)
+- **GitHub Repository:** [https://github.com/NGrey9/agent-trust-desk](https://github.com/NGrey9/agent-trust-desk)
 
 Built for the **Open Agentic Web Challenge** (Cognizant AI Lab, Mozilla, MIT Media Lab Project NANDA, UT Austin) following the [Worldwide Agentic Web MVP Specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) (§2–§6).
 
@@ -44,7 +50,7 @@ Built for the **Open Agentic Web Challenge** (Cognizant AI Lab, Mozilla, MIT Med
 
 ## Published Network URL & Interoperability
 
-- **Network URL:** `<site-origin-and-path>/agent_trust_desk` (e.g., `https://<host>/agent-trust-desk/agent_trust_desk`)
+- **Network URL:** `https://ngrey9.github.io/agent-trust-desk/agent_trust_desk` (`<site-origin-and-path>/agent_trust_desk`)
 - **Manifest:** `./agent-manifest.json`
 - **Peer Policy:** `closed` (`allowed_peers: []`, local agents and page-local actions only)
 - **What calling agent sites receive:** Public read-only access to `get_workbench_state`, `audit_fixture`, and `inspect_peer_topology` through `./bridge/action-bridge.html`; interactive workbench mutations and Trust Ledger attestations remain exclusively on this site's own page.
